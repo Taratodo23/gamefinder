@@ -17,7 +17,12 @@ export default function GameCard({ juego, enBiblioteca, onAbrir, onAgregar, pued
         <div className="game-card-portada">
           <Portada src={juego.cover} alt={juego.title} />
           {juego.metacritic && (
-            <span className="metacritic" title="Puntaje Metacritic">{juego.metacritic}</span>
+            <span
+              className={`metacritic ${juego.metacritic >= 75 ? 'mc-alto' : juego.metacritic >= 50 ? 'mc-medio' : 'mc-bajo'}`}
+              title="Puntaje Metacritic"
+            >
+              {juego.metacritic}
+            </span>
           )}
         </div>
         <div className="game-card-info">

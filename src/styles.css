@@ -8,7 +8,7 @@
   --borde-fuerte: #3a3f4b;
   --texto: #eef0f3;
   --texto-2: #a9afbb;
-  --texto-3: #6f7685;
+  --texto-3: #8a91a0; /* contraste ≥ 4,5 (WCAG AA) sobre todos los fondos */
   --acento: #c8f04a;
   --acento-fondo: #c8f04a;
   --acento-texto: #12150a;
@@ -48,7 +48,7 @@
   --borde-fuerte: #c9ced8;
   --texto: #14161a;
   --texto-2: #4a515e;
-  --texto-3: #737b8a;
+  --texto-3: #5f6775; /* contraste ≥ 4,5 (WCAG AA) sobre todos los fondos */
   --acento: #4f7a00;
   --acento-fondo: #c8f04a;
   --acento-texto: #12150a;
@@ -2167,6 +2167,103 @@ textarea[aria-invalid='true'] {
   .select select {
     font-size: 16px;
   }
+}
+
+/* ============ Mejoras de diseño (prueba) ============ */
+
+/* Celular: cada selector ocupa toda la fila para que "Plataforma: todas"
+   no quede cortado (H12 responsive, H8 minimalista). */
+@media (max-width: 760px) {
+  .selects .select {
+    flex: 1 1 100%;
+  }
+}
+
+/* Metacritic con su propio código de colores: verde 75+, amarillo 50-74,
+   rojo menos de 50 (H2 relación con el mundo real). */
+.metacritic.mc-alto {
+  border-color: #6c3;
+  color: #6c3;
+}
+
+.metacritic.mc-medio {
+  border-color: #fc3;
+  color: #fc3;
+}
+
+.metacritic.mc-bajo {
+  border-color: #f66;
+  color: #f66;
+}
+
+/* Brillo animado mientras carga la portada, para que no parezca una imagen
+   rota (H1 visibilidad del estado del sistema). La imagen lo tapa al cargar. */
+.game-card-portada,
+.lib-card-portada {
+  background: linear-gradient(100deg, var(--superficie-2) 30%, var(--borde-fuerte) 50%, var(--superficie-2) 70%);
+  background-size: 300% 100%;
+  animation: portada-cargando 1.4s ease-in-out infinite;
+}
+
+.game-card-portada img.portada,
+.lib-card-portada img.portada {
+  background: transparent;
+}
+
+@keyframes portada-cargando {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+
+/* "¿Cómo funciona?" desplegable (H10 ayuda y documentación) */
+.como-funciona {
+  margin: -8px 0 24px;
+  font-size: 14px;
+  color: var(--texto-2);
+}
+
+.como-funciona summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--acento);
+  list-style: none;
+}
+
+.como-funciona summary::-webkit-details-marker {
+  display: none;
+}
+
+.como-funciona summary::before {
+  content: '?';
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  font-size: 11px;
+}
+
+.como-funciona ol {
+  margin: 12px 0 0;
+  padding: 14px 16px 14px 34px;
+  display: grid;
+  gap: 6px;
+  max-width: 640px;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-chico);
+  background: var(--superficie);
+}
+
+.como-funciona strong {
+  color: var(--texto);
 }
 
 @media (prefers-reduced-motion: reduce) {

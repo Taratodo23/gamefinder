@@ -37,7 +37,7 @@ export default function LibraryCard({ item, onAbrir, onEditar, onEliminar }) {
         <div className="lib-card-acciones">
           {confirmando ? (
             <>
-              <span className="pregunta">¿Eliminar de tu biblioteca?</span>
+              <span className="pregunta">¿Eliminar «{item.title}»? Se borran también tu puntuación y tu nota.</span>
               <button className="btn btn-peligro" onClick={eliminar} disabled={eliminando}>
                 {eliminando ? 'Eliminando…' : 'Eliminar'}
               </button>

@@ -111,6 +111,16 @@ export default function Discover({ porId, onAbrir, onAgregar, puedeGuardar }) {
         </form>
       </header>
 
+      <details className="como-funciona">
+        <summary>¿Cómo funciona?</summary>
+        <ol>
+          <li><strong>Buscá</strong> un juego o explorá por orden, género y plataforma. Tocá <strong>+</strong> para guardarlo.</li>
+          <li>En <strong>Mi biblioteca</strong> marcá si está pendiente, lo estás jugando, lo terminaste o lo abandonaste, y sumale puntuación y nota.</li>
+          <li>¿No sabés qué jugar? <strong>Encontrá tu juego</strong> te hace cuatro preguntas y te recomienda juegos que todavía no tenés.</li>
+          <li>Sin cuenta, tu biblioteca queda asociada a este navegador. Tocá <strong>Acceder</strong> con Google para verla en todos tus dispositivos.</li>
+        </ol>
+      </details>
+
       {USANDO_MOCK && (
         <div className="aviso-mock" role="note">
           <strong>Datos de prueba.</strong> Estás viendo juegos ficticios (VITE_USE_MOCK_DATA=true). No son datos de RAWG.
